@@ -1,0 +1,33 @@
+name: Daily Stock Data Fetch
+
+on:
+  schedule:
+    # Runs at 10:00 UTC (18:00 Beijing Time) every Monday through Friday
+    - cron: '0 10 * * 1-5'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  fetch-and-update:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.9'
+        cache: 'pip' # cache pip dependencies
+
+    - name: Install dependencies
+      run: |
+        pip install -r backend/requirements.txt
+
+    - name: Run data fetcher script
+      env:
+        # Use secrets from GitHub Repository Settings
+        SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+        SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      run: |
+        python backend/main_fetcher.py

@@ -1,0 +1,5 @@
+akshare
+supabase
+pandas
+python-dotenv
+websockets>=13.0
